@@ -90,7 +90,7 @@ update missions
 set budget = budget * 1.15
 where status = 'Ongoing' and budget < 500000000;
 
-delete from training_logs where result_score < 3.0 and year(log_date) < year(now());
+delete from training_logs where result_score < 3.0 and year(log_date) < 2024;
 
 select full_name, rank_level,unit_id from soldiers
 where rank_level = 'Thượng úy' or unit_id = 1;
@@ -99,6 +99,7 @@ select * from missions
 where budget between 100000000 and 500000000 and mission_name like 'Chiến dịch%';
 
 select * from soldiers
+order by birth_date
 limit 3 offset 3;
 
 select s.full_name,u.unit_name,m.mission_name,a.role
